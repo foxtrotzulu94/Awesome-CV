@@ -4,6 +4,10 @@ SUBJECT:=jefz
 resume:
 	cd "$(CURDIR)"/"$(SUBJECT)"/; xelatex resume.tex;
 	cd ..
+	
+letter:
+	cd "$(CURDIR)"/"$(SUBJECT)"/; xelatex coverletter.tex;
+	cd ..
 
 single: resume
 	cd "$(CURDIR)"/"$(SUBJECT)"/; pdfjam resume.pdf 1 --outfile one_page.pdf;
