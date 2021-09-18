@@ -10,23 +10,53 @@
 \begin{cventries}
 
 %---------------------------------------------------------
-  \vspace{1.5mm} % Additional compesation due to weird formatting
+  \vspace{1.5mm} % Additional compesation due to weird formatting	
+  \cventry
+    {Shōnen - A GameBoy Emulator} % Project Title
+    {} % Organization/group
+    {} % Location
+    {} % Date
+    {
+      \begin{cvitems} % Description(s) of experience/contributions/knowledge
+        \item {Building a cross-platform GameBoy (DMG-01) emulator through interpretation focused on speed and accuracy.}
+        \item {Created an initial reference implementation and comprehensive tooling in Python.}
+        \item {Leveraging common embedded systems design patterns, including static polymorphism.}
+        \\
+        \technologies{C++20, C, CMake, Z80 Assembly, SDL2, OpenAL, Python}
+      \end{cvitems}
+    }
+  
+  \cventry
+    {RTS: ESP32-Based Toy Tank} % Project Title
+    {} % Organization/group
+    {} % Location
+    {} % Date
+    {
+      \begin{cvitems} % Description(s) of experience/contributions/knowledge
+        \item {Designed and created an RC toy using the ESP32 and Bluetooth Serial communication.}
+		    \item {Implemented Real-time control and software watchdog functionality using FreeRTOS.}
+        \\
+        \technologies{C/C++, FreeRTOS, PlatformIO, Python, Kotlin, Android, Fritzing}
+      \end{cvitems}
+    }
+  
+  %---------------------------------------------------------
   \cventry
     {Language Benchmark Game} % Project Title
     {} % Organization/group
     {} % Location
-    {Aug. 2018 - Ongoing} % Date
+    {} % Date
     {
       \begin{cvitems} % Description(s) of experience/contributions/knowledge
         \item {Developed a toy framework to measure and compare execution speed of several languages implementing a `real-world' task.}
         \\
-        \technologies{Python, C++, C\#, Rust, Go, Typescript, Java}
+        \technologies{Python, C++, C\#, Rust, Go, Typescript, Java, C}
       \end{cvitems}
     }
 
-
+\iffalse
+% Entry ommitted from resume due to length of time
 %---------------------------------------------------------
-  \vspace{1.5mm} % Additional compesation due to weird formatting
   \cventry
     {Kinetic Intelligent Tracking System (KITS)} % Project Title
     {} % Organization/group
@@ -35,13 +65,13 @@
     {
       \begin{cvitems} % Description(s) of experience/contributions/knowledge
         \item {Created a modular system to detect the risk of ACL injury in athletes using the Microsoft Kinect v2.}
-        \item {Drafted the high-level system design and led teammates through planning and execution.}
+        % \item {Drafted the high-level system design and led teammates through planning and execution.}
         \item {Implemented major system components from scratch, including an ORM system and an OpenGL graphics backend.}
         \\
         \technologies{C++, C\#, Java, WPF, Qt, OpenGL, Crypto++, RapidJSON, SQLite, Android, Kinect SDK.}
       \end{cvitems}
     }
-
+	
 %---------------------------------------------------------
   \cventry
     {Concordia Engineering Games Machine Team 2017} % Project Title
@@ -57,6 +87,6 @@
         \technologies{Java, Linux, Raspberry Pi, I2C, PWM, Python, Swing toolkit.}
       \end{cvitems}
     }
-
+\fi
 %---------------------------------------------------------
 \end{cventries}
