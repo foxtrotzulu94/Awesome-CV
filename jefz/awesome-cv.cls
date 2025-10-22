@@ -234,8 +234,8 @@
 \newcommand*{\entrytitlestyle}[1]{{\fontsize{11pt}{1em}\bodyfont\bfseries\color{darktext} #1}}
 \newcommand*{\entrypositionstyle}[1]{{\fontsize{12pt}{1em}\bodyfont\scshape\color{graytext} #1}}
 \newcommand*{\entrydatestyle}[1]{{\fontsize{9pt}{1em}\bodyfontlight\slshape\color{text} #1}}
-\newcommand*{\entrylocationstyle}[1]{{\fontsize{9pt}{1em}\bodyfontlight\slshape\color{awesome} #1}}
-\newcommand*{\descriptionstyle}[1]{{\fontsize{10pt}{1em}\bodyfontlight\upshape\color{text} #1}} % Font size is slightly bigger to visually compensate for bodyfontlight
+\newcommand*{\entrylocationstyle}[1]{{\fontsize{10pt}{1em}\bodyfontlight\slshape\color{awesome} #1}}
+\newcommand*{\descriptionstyle}[1]{{\fontsize{10.5pt}{1em}\bodyfontlight\upshape\color{text} #1}} % Font size is slightly bigger to visually compensate for bodyfontlight
 
 % For elements of subentry
 \newcommand*{\subentrytitlestyle}[1]{{\fontsize{80pt}{1em}\bodyfont\mdseries\color{text} #1}}
@@ -511,6 +511,7 @@
   \sectionstyle{#1}
   \phantomsection
   \color{gray}\vhrulefill{0.9pt}
+  \vspace{1mm}
 }
 
 % Define a subsection for CV
@@ -548,11 +549,25 @@
   \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - 4.5cm} R{4.5cm}}
     \ifempty{#2#3}
       {\entrytitlestyle{#1} & \entrydatestyle{#4} \\}
-      {\vspace{-3mm}\entrytitlestyle{#2} & \vspace{-3mm}\entrylocationstyle{#3} \\
+      {\vspace{-2mm}\entrytitlestyle{#2} & \vspace{-2mm}\entrylocationstyle{#3} \\
       \entrypositionstyle{#1} &  \entrydatestyle{#4} \\}
     \multicolumn{2}{L{\textwidth}}{\descriptionstyle{#5}}
   \end{tabular*}%
-  \vspace{1.0mm}
+  \vspace{1.5mm}
+}
+
+% Define an entry of cv information
+% Usage: \cvshortentry{<position>}{<title>}{<location>}{<date>}
+\newcommand*{\cvshortentry}[4]{%
+  \vspace{-2.0mm}
+  \setlength\tabcolsep{0pt}
+  \setlength{\extrarowheight}{0pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} L{\textwidth - 4.5cm} R{4.5cm}}
+    \ifempty{#2#3}
+      {\entrytitlestyle{#1} & \entrydatestyle{#4} \\}
+      {\vspace{-3mm}\entrytitlestyle{#2} & \vspace{-3mm}\entrylocationstyle{#3} \\
+      \entrypositionstyle{#1} &  \entrydatestyle{#4} \\}
+  \end{tabular*}%
 }
 
 \newcommand*{\cvproject}[5]{%
@@ -631,11 +646,10 @@
 
 % Define an environment for cvitems(for cventry)
 \newenvironment{cvitems}{%
-  \vspace{-4.5mm}
+  \vspace{-3.5mm}
   \begin{justify}
   \begin{itemize}[leftmargin=2ex, nosep, noitemsep]
-    \setlength{\parskip}{0pt}
-    \color{darkgray}
+    \setlength{\parskip}{3pt}
     \renewcommand{\labelitemi}{\bullet}
 }{%
   \end{itemize}
@@ -669,9 +683,14 @@
 	{\color{darktext}\textbf{#1}:} \bodyfontlight\color{text}#2
 }
 
+% Line with short sweet sentence, followed by longer paragraph
+\newcommand*{\summary}[2]{
+	{\color{darktext}\textbf{#1}} \bodyfontlight\color{text}#2
+}
+
 % List of tech
 \newcommand*{\technologies}[1]{
-	\collection{Technologies}{\boldline{\color{text}#1}}
+	\par\vspace{1.0mm}\collection{Technologies}{\color{darkgray}#1}
 }
 
 
