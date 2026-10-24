@@ -654,7 +654,7 @@
 }{%
   \end{itemize}
   \end{justify}
-  \vspace{-6.0mm}
+  %\vspace{-6.0mm}
 }
 
 %Define an environment for the summary!
